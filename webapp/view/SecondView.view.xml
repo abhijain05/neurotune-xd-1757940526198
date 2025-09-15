@@ -1,0 +1,17 @@
+<mvc:View xmlns:mvc="sap.ui.core.mvc"
+  xmlns="sap.m"
+  controllerName="converted.errorview.controller.ErrorView"
+  displayBlock="true">
+  <Page title="Second View">
+    <content>
+      <Text text="This is the second view."/>
+    </content>
+    <footer>
+      <Bar>
+        <contentLeft>
+          <Button text="Back" press="onBackPress"/>
+        </contentLeft>
+      </Bar>
+    </footer>
+  </Page>
+</mvc:View>
