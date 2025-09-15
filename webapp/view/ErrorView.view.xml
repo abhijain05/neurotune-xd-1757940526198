@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mvc:View xmlns:mvc="sap.ui.core.mvc"
+  xmlns="sap.m"
+  xmlns:layout="sap.ui.layout"
+  xmlns:form="sap.ui.layout.form"
+  xmlns:core="sap.ui.core"
+  xmlns:richtexteditor="sap.ui.richtexteditor"
+  xmlns:viz="sap.viz.ui5"
+  controllerName="preview.app.controller.ErrorView"
+  displayBlock="true">
+  <Page title="ErrorView" enableScrolling="true">
+    <content>
+      <VBox alignItems="Center" justifyContent="Center" class="sapUiContentPadding">
+        <Title text="ErrorView" level="H1" class="sapUiMediumMarginBottom"/>
+        <Text text="Converted from WebDynpro application" class="sapUiMediumMarginBottom"/>
+        <Bar>
+          <contentMiddle>
+            <Text text="Example of properly structured Bar control"/>
+          </contentMiddle>
+        </Bar>
+        <form:SimpleForm editable="true" layout="ResponsiveGridLayout">
+          <form:content>
+            <Label text="Sample Label"/>
+            <Input value="Sample Value"/>
+            <Label text="Another Label"/>
+            <Input value="Another Value"/>
+          </form:content>
+        </form:SimpleForm>
+      </VBox>
+    </content>
+  </Page>
+</mvc:View>

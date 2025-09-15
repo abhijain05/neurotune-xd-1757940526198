@@ -1,0 +1,94 @@
+<View
+  xmlns="http://www.sap.com/webdynpro/internal/CrossClient"
+  xmlns:v="sap.com/webdynpro/services/xml/view"
+  xmlns:controller="sap.com/webdynpro/services/xml/controller"
+  xmlns:c="sap.com/webdynpro/services/xml/context"
+  xmlns:v-attr="sap.com/webdynpro/services/xml/view-attributes"
+  xmlns:controller-attr="sap.com/webdynpro/services/xml/controller-attributes"
+  xmlns:c-attr="sap.com/webdynpro/services/xml/context-attributes"
+  xmlns:f="sap.com/webdynpro/services/xml/facet">
+
+  <controller>
+    <controller-attr:model/>
+    <controller-attr:init/>
+    <controller-attr:exit/>
+    <actions/>
+    <c:context>
+      <!-- Context node to hold the selected rating and image URLs for emojis -->
+      <c:node name="RatingData" cardinality="1..1" singleton="true">
+        <c:attribute name="SelectedRating" type="Integer" default="0" /> <!-- 0 for no selection, 1-5 for actual rating -->
+        <!-- Placeholder paths for emoji images. In a real application, these would point to actual MIME objects. -->
+        <c:attribute name="Image5Star" type="String" default="~sapclient/sap/public/bc/webdynpro/mimes/custom/emojis/smiley_green_dark.png" />
+        <c:attribute name="Image4Star" type="String" default="~sapclient/sap/public/bc/webdynpro/mimes/custom/emojis/smiley_green_light.png" />
+        <c:attribute name="Image3Star" type="String" default="~sapclient/sap/public/bc/webdynpro/mimes/custom/emojis/smiley_yellow_neutral.png" />
+        <c:attribute name="Image2Star" type="String" default="~sapclient/sap/public/bc/webdynpro/mimes/custom/emojis/smiley_orange_sad.png" />
+        <c:attribute name="Image1Star" type="String" default="~sapclient/sap/public/bc/webdynpro/mimes/custom/emojis/smiley_red_sad.png" />
+      </c:node>
+    </c:context>
+  </controller>
+
+  <v:viewElement>
+    <!-- MatrixLayout for structured form display of rating options -->
+    <v:MatrixLayout id="RatingSelectionLayout" layoutType="FormLayout" width="100%">
+
+      <!-- Row for 5 Stars (Excellent) -->
+      <v:MatrixData rowSpan="1" colSpan="1">
+        <!-- RadioButton for selecting this rating level. Grouped by "RatingGroup" to ensure only one can be selected. -->
+        <v:RadioButton id="rbRating5" groupName="RatingGroup" key="5" text="" selectedKey="{RatingData.SelectedRating}" />
+      </v:MatrixData>
+      <v:MatrixData rowSpan="1" colSpan="1">
+        <!-- Image for the corresponding emoji -->
+        <v:Image id="imgEmoji5" source="{RatingData.Image5Star}" width="32px" height="32px" tooltip="Excellent (5 Stars)" />
+      </v:MatrixData>
+      <v:MatrixData rowSpan="1" colSpan="1">
+        <!-- RatingIndicator to visually display 5 stars. Enabled="false" as it's a display, not the interactive selector. -->
+        <v:RatingIndicator id="riRating5" value="5" maxValue="5" enabled="false" tooltip="5 Stars" />
+      </v:MatrixData>
+
+      <!-- Row for 4 Stars (Good) -->
+      <v:MatrixData rowSpan="1" colSpan="1">
+        <v:RadioButton id="rbRating4" groupName="RatingGroup" key="4" text="" selectedKey="{RatingData.SelectedRating}" />
+      </v:MatrixData>
+      <v:MatrixData rowSpan="1" colSpan="1">
+        <v:Image id="imgEmoji4" source="{RatingData.Image4Star}" width="32px" height="32px" tooltip="Good (4 Stars)" />
+      </v:MatrixData>
+      <v:MatrixData rowSpan="1" colSpan="1">
+        <v:RatingIndicator id="riRating4" value="4" maxValue="5" enabled="false" tooltip="4 Stars" />
+      </v:MatrixData>
+
+      <!-- Row for 3 Stars (Neutral) -->
+      <v:MatrixData rowSpan="1" colSpan="1">
+        <v:RadioButton id="rbRating3" groupName="RatingGroup" key="3" text="" selectedKey="{RatingData.SelectedRating}" />
+      </v:MatrixData>
+      <v:MatrixData rowSpan="1" colSpan="1">
+        <v:Image id="imgEmoji3" source="{RatingData.Image3Star}" width="32px" height="32px" tooltip="Neutral (3 Stars)" />
+      </v:MatrixData>
+      <v:MatrixData rowSpan="1" colSpan="1">
+        <v:RatingIndicator id="riRating3" value="3" maxValue="5" enabled="false" tooltip="3 Stars" />
+      </v:MatrixData>
+
+      <!-- Row for 2 Stars (Bad) -->
+      <v:MatrixData rowSpan="1" colSpan="1">
+        <v:RadioButton id="rbRating2" groupName="RatingGroup" key="2" text="" selectedKey="{RatingData.SelectedRating}" />
+      </v:MatrixData>
+      <v:MatrixData rowSpan="1" colSpan="1">
+        <v:Image id="imgEmoji2" source="{RatingData.Image2Star}" width="32px" height="32px" tooltip="Bad (2 Stars)" />
+      </v:MatrixData>
+      <v:MatrixData rowSpan="1" colSpan="1">
+        <v:RatingIndicator id="riRating2" value="2" maxValue="5" enabled="false" tooltip="2 Stars" />
+      </v:MatrixData>
+
+      <!-- Row for 1 Star (Very Bad) -->
+      <v:MatrixData rowSpan="1" colSpan="1">
+        <v:RadioButton id="rbRating1" groupName="RatingGroup" key="1" text="" selectedKey="{RatingData.SelectedRating}" />
+      </v:MatrixData>
+      <v:MatrixData rowSpan="1" colSpan="1">
+        <v:Image id="imgEmoji1" source="{RatingData.Image1Star}" width="32px" height="32px" tooltip="Very Bad (1 Star)" />
+      </v:MatrixData>
+      <v:MatrixData rowSpan="1" colSpan="1">
+        <v:RatingIndicator id="riRating1" value="1" maxValue="5" enabled="false" tooltip="1 Star" />
+      </v:MatrixData>
+
+    </v:MatrixLayout>
+  </v:viewElement>
+</View>
